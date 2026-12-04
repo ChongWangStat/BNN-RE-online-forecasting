@@ -10,7 +10,6 @@ training set and applied unchanged to the test set.  Hyperparameters per form as
 hidden units 5, learning rate 0.01, epochs 1500 (linear), 2000 (nonlinear), 2500 (nn).  The ELBO is
 evaluated with Pyro's JIT-compiled Trace_ELBO for speed (same objective)."""
 import sys, os, time, numpy as np, pandas as pd, torch
-from bnnre_lib import make_model, fit, recycled_prior, predict, evaluate, posterior_scalars
 
 xlsx, out, form = sys.argv[1], sys.argv[2], sys.argv[3]; reps = [int(r) for r in sys.argv[4:]]
 os.makedirs(out, exist_ok=True); torch.set_num_threads(1)
@@ -65,6 +64,7 @@ def gen(i):
     return train, blocks
 
 def run_rep(i):
+    from bnnre_lib import make_model, fit, recycled_prior, predict, evaluate, posterior_scalars
     t0 = time.time(); rows = []
     (x, y, z), B = gen(i); in_dim = x.shape[1]
     def cat_(ks):

@@ -1,0 +1,129 @@
+{
+  "field_reps": 50,
+  "n_groups": 202,
+  "n_sources": 46,
+  "field_precision_profile": {
+    "width_quantiles": [
+      2.454317569732666,
+      2.499778389930725,
+      2.523574411869049,
+      2.55329430103302,
+      2.580651819705963,
+      2.6066452980041506,
+      2.684311628341675
+    ],
+    "width_tertiles": [
+      {
+        "n": 68,
+        "mean_width": 2.5090885162353516,
+        "coverage": 0.9708823529411764,
+        "median_training_groups": 31.0
+      },
+      {
+        "n": 67,
+        "mean_width": 2.5534489154815674,
+        "coverage": 0.9928358208955224,
+        "median_training_groups": 29.0
+      },
+      {
+        "n": 67,
+        "mean_width": 2.6006765365600586,
+        "coverage": 0.9728358208955225,
+        "median_training_groups": 26.0
+      }
+    ],
+    "spearman_history_width": -0.18349582138423146,
+    "nursery_event_summary": [
+      {
+        "event": false,
+        "n": 115,
+        "mean_width": 2.5454819202423096,
+        "coverage": 0.9784347826086957
+      },
+      {
+        "event": true,
+        "n": 87,
+        "mean_width": 2.565678119659424,
+        "coverage": 0.9793103448275863
+      }
+    ],
+    "favorable_source_example": {
+      "training_source_median_log_mortality": 1.1273106674814581,
+      "training_source_median_geometric_mortality": 3.0873424350863874,
+      "groups": [
+        {
+          "favorable": true,
+          "n": 23,
+          "mean_width": 2.5179760456085205,
+          "coverage": 1.0
+        },
+        {
+          "favorable": false,
+          "n": 179,
+          "mean_width": 2.5588321685791016,
+          "coverage": 0.9760893854748603
+        }
+      ]
+    }
+  },
+  "field_group_gain": {
+    "BNN": {
+      "quantiles": [
+        -2.6380062103271484,
+        6.510124921798706,
+        7.496717691421509,
+        8.447939157485962,
+        12.580108642578125
+      ],
+      "tertiles": [
+        {
+          "n": 68,
+          "gain": 5.197132587432861,
+          "cover_BNNRE": 0.9885294117647059,
+          "cover_baseline": 1.0
+        },
+        {
+          "n": 67,
+          "gain": 7.511260509490967,
+          "cover_BNNRE": 0.9853731343283582,
+          "cover_baseline": 0.9653731343283584
+        },
+        {
+          "n": 67,
+          "gain": 9.22315502166748,
+          "cover_BNNRE": 0.9623880597014924,
+          "cover_baseline": 0.9373134328358208
+        }
+      ]
+    },
+    "LMM-RE": {
+      "quantiles": [
+        -5.854952335357666,
+        1.7319142818450928,
+        3.2223105430603027,
+        5.6897207498550415,
+        13.553226470947266
+      ],
+      "tertiles": [
+        {
+          "n": 68,
+          "gain": 0.32587501406669617,
+          "cover_BNNRE": 0.9882352941176471,
+          "cover_baseline": 0.9802941176470588
+        },
+        {
+          "n": 67,
+          "gain": 3.3319082260131836,
+          "cover_BNNRE": 0.9755223880597015,
+          "cover_baseline": 0.9704477611940298
+        },
+        {
+          "n": 67,
+          "gain": 7.585290908813477,
+          "cover_BNNRE": 0.9725373134328358,
+          "cover_baseline": 0.9931343283582088
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Confidential data, individual predictions, local fitting outputs, and generated files
+*.xlsx
+*.xls
+*.npz
+*.npy
+*.pkl
+*.parquet
+*.pt
+*.pth
+private_runs/
+private*/
+out_real*/
+out_sim*/
+__pycache__/
+revision_reproduced/

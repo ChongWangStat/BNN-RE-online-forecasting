@@ -55,3 +55,54 @@ python cv_hyper.py data.xlsx results_cv/cv_results.csv
 ./build_all.sh
 ```
 Runs are independent over seeds and can be split across processes. One 1,500-epoch field fit takes about 5 s on one CPU core with the JIT ELBO; the batched simulation fits 100 replicates of one form in a few minutes per update sequence. The simulation uses the predictor rows of the production data; any matrix of 67 standardised inputs can replace the pool to run it without the proprietary file.
+
+## December 2026 peer-review revision
+
+The paper retains its original title **Bayesian neural network with random effects for ongoing interval forecasting of nursery mortality in commercial swine production**. The October code and original 50 Pyro fits and simulation summaries are retained. The additional production-data comparisons use 50 direct-PyTorch variational fits per predictor set (batch seed 567, independent variational random draws), with the same model specifications, priors, hyperparameters and 5,000 predictive draws per fit. The optimizer parameterization, initialization and random-number streams differ from Pyro; compare full and reduced predictor sets within the matched direct-PyTorch implementation. The full set has 43 fields (67 inputs); the reduced set excludes the four nursery-phase health-event fields and actual close-out week (38 fields, 55 inputs). Both sets use identical groups and close-out blocks and consecutive updating. This is a retrospective predictor-availability sensitivity analysis, not validation at a specified earlier prediction time. The unchanged initial BNN-RE is also evaluated. The 5,000 paired sow-source bootstrap resamples (seed 2026) quantify evaluation-sample variability conditional on the fits and observed updating path, not posterior sampling or refitting. The group precision analysis uses the full predictor set and includes an exploratory subgroup defined by the two recorded negative placement health statuses and lower historical mean log mortality (threshold: median across training sow-source levels). The original Pyro fits are not rerun here.
+
+The independent calibration evaluation uses 100 independently generated datasets per functional form (seeds 1040–1139), with the original settings and fixed 96% calibration level. The frozen and tempered simulation comparisons use the first 20 datasets per form. These are independent simulated datasets, not repeated field model fits.
+
+### Reproduce the reported revision aggregates (no confidential data required)
+
+```sh
+python reproduce_revision.py revision_reproduced
+```
+
+The script verifies the original 50-fit means, fresh simulation outputs, all 50-fit predictor-sensitivity aggregate comparisons and Table 6. The public summaries contain no individual predictions or source identifiers. Actual bootstrap resampling and model fitting require the authorized production workbook. The archived `verified_numbers.json` and `field_group_precision_50.json` include the current field summaries; earlier 20-fit field aggregates are superseded. The `all_254` summary includes the initial test block, whereas `updated_202` excludes it. Coverage is a proportion; interval widths and RMSE are on the log-mortality scale.
+
+### Rerun the field analyses (authorized workbook required)
+
+From the repository root, using paths outside the repository for private data and predictions:
+
+```sh
+for set in full no_events_week; do
+  THREADS=2 python field_predictor_sensitivity.py /secure/path/data.xlsx /secure/private/$set 50 567 "$set"
+done
+python summarize_predictor_sensitivity.py /secure/path/data.xlsx /secure/private new_aggregates 567
+python summarize_group_precision.py /secure/path/data.xlsx /secure/private/full/field_567.npz new_aggregates
+```
+
+The resulting aggregate CSVs and JSON can be compared directly with the published summaries. Do not commit the workbook, model checkpoints, private prediction NPZ files, or source identifiers. The legacy `field_torch.py` and `summarize_revision.py` are retained for provenance and the optional original-Pyro check, not for generating the current 50-fit predictor-sensitivity summaries.
+
+### Rerun the independent simulations (authorized workbook required)
+
+```sh
+for form in linear nonlinear nn; do
+  python sim_fresh_frozen.py /secure/path/data.xlsx /secure/private/fresh_$form $form 20
+done
+python summarize_revision.py /secure/path/data.xlsx /secure/private /secure/fresh_sim_aggregates
+for start in 20 40 60 80; do
+  for form in linear nonlinear nn; do
+    python sim_calibration_extension.py /secure/path/data.xlsx /secure/private/cal_${form}_${start} $form $start 20
+  done
+done
+python summarize_calibration_extension.py /secure/private /secure/fresh_sim_aggregates /secure/fresh_sim_aggregates/fresh_sim_replicates.csv
+```
+
+The legacy summarizer generates the first 20 independent simulation replicates and descriptive summaries. Do not replace the current 50-fit field summaries with its legacy field output. Only complete balanced batches enter the calibration extension. All private NPZ files remain outside the release.
+
+### Optional independent verification in the original Pyro environment
+
+`validate_field_pyro.py` implements the matched full-predictor comparison using the original Pyro functions and seeds 567–616, saving predictions before another fit resets the parameter store. It was syntax checked but not executed because Pyro was unavailable. If rerun, compare the resulting aggregates separately; do not overwrite the direct-PyTorch predictor-sensitivity results. The original `build_all.sh` is the historical full project build script; its private directories are not part of the release.
+
+Environment for the additional analyses: Python 3.13, PyTorch 2.10 CPU, NumPy 2.3, pandas 2.2, SciPy 1.17 and openpyxl 3.1. The aggregate reconstruction and the matched 50-fit field summaries have been checked. This code and the accompanying aggregate results correspond to the December 2026 revised manuscript.
