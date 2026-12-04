@@ -6,8 +6,7 @@ in blocks 1..k together with the intervals that were issued for them at the time
 observation gets the standardised score s_i = |y_i - c_i| / h_i, where c_i and h_i are the centre and the
 half-width of its 95% Bayesian interval.  With n calibration scores, q is the ceil((n+1)(1-alpha))/n
 empirical quantile of the scores (split-conformal correction), and the calibrated interval for every
-observation in block k+1 is c +/- q h.  If the Bayesian intervals over-cover on the calibration blocks, q < 1
-and the intervals shrink; if they under-cover, q > 1 and the intervals widen.  The initial model's
+observation in block k+1 is c +/- q h.  The intervals shrink if q < 1, widen if q > 1, and remain unchanged if q = 1.  The initial model's
 prediction of block 1 has no calibration set and is reported as the Bayesian interval, as is any block whose
 calibration set holds fewer than min_n = 50 scores (with few scores the quantile is the largest score and the
 calibrated interval is erratic; 50 is about one five-week block of groups in the production data).

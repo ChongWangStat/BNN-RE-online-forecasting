@@ -20,7 +20,7 @@ SU_TR, SE_TR, SU_TE, SE_TE = 0.28, 0.62, 0.40, 0.50
 T_MEAN, T_SD = 1.16, 0.39
 
 # ---- predictor pool from the production data (same cleaning as the field study: prep_real.clean, winsorised at the
-# training percentiles, numerical fields standardised, categorical fields one-hot encoded; 56 inputs) ----
+# training percentiles, numerical fields standardised, categorical fields one-hot encoded; 67 inputs) ----
 from prep_real import clean, load as _load, RESPONSE
 _dat, _info = clean(xlsx); _, _, _linfo = _load(xlsx)
 _num = [c for c in _dat.select_dtypes(include=np.number).columns if c not in ('year_num', RESPONSE)]
